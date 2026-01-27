@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>YT to MP3</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      width: 280px;
+      padding: 12px;
+    }
+    input, button {
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px;
+    }
+    #loading, #result {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h3>YT → MP3</h3>
+
+  <input id="ytUrl" type="text" placeholder="Paste YouTube URL" />
+  <button id="convertBtn">Convert</button>
+
+  <div id="loading">⏳ Converting…</div>
+
+  <div id="result">
+    <p>✅ Ready!</p>
+    <a id="downloadLink">Download MP3</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
