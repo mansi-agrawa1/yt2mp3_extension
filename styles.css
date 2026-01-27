@@ -1,0 +1,16 @@
+body {
+      font-family: sans-serif;
+      width: 280px;
+      padding: 12px;
+    }
+/* input,  */
+button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 6px;
+}
+#loading, #result {
+    display: none;
+    margin-top: 12px;
+    text-align: center;
+}

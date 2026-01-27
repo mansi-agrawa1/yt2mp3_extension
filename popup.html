@@ -3,30 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <title>YT to MP3</title>
-  <style>
-    body {
-      font-family: sans-serif;
-      width: 280px;
-      padding: 12px;
-    }
-    input, button {
-      width: 100%;
-      margin-top: 8px;
-      padding: 6px;
-    }
-    #loading, #result {
-      display: none;
-      margin-top: 12px;
-      text-align: center;
-    }
-  </style>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <h3>YT → MP3</h3>
-
-  <input id="ytUrl" type="text" placeholder="Paste YouTube URL" />
-  <button id="convertBtn">Convert</button>
+  <!-- <input id="ytUrl" type="text" placeholder="Paste YouTube URL" /> -->
+  <button id="convertBtn">Convert This Video</button>
+  <p id="status"></p>
+  <a id="download" style="display:none;"></a>
 
   <div id="loading">⏳ Converting…</div>
 

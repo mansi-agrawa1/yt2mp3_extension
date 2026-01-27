@@ -1,51 +1,31 @@
 const convertBtn = document.getElementById("convertBtn");
-const ytUrlInput = document.getElementById("ytUrl");
+// const ytUrlInput = document.getElementById("ytUrl");
 const loadingDiv = document.getElementById("loading");
 const resultDiv = document.getElementById("result");
-const downloadLink = document.getElementById("downloadLink");
+const downloadLink = document.getElementById("download");
+const statusText = document.getElementById("status");
+
 
 // CHANGE THIS to your backend URL
 const API_BASE = "http://localhost:8000/yt-to-mp3";
 
 convertBtn.addEventListener("click", async () => {
-  const ytUrl = ytUrlInput.value.trim();
-  if (!ytUrl) return;
+    statusText.textContent = "Fetching video URL...";
 
-  loadingDiv.style.display = "block";
-  resultDiv.style.display = "none";
-  convertBtn.disabled = true;
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const currentUrl = tab.url;
 
-  try {
-    const response = await fetch(
-      `${API_BASE}?url=${encodeURIComponent(ytUrl)}`
-    );
-
-    if (!response.ok) {
-      throw new Error("Conversion failed");
+    if (!currentUrl.includes("youtube.com") && !currentUrl.includes("youtu.be")) {
+        statusText.textContent = "This is not a YouTube page.";
+        return;
     }
 
-    // Get MP3 as blob
-    const blob = await response.blob();
-    const downloadUrl = URL.createObjectURL(blob);
+    statusText.textContent = "Converting to MP3...";
 
-    // Try to extract filename from headers
-    const contentDisposition = response.headers.get("Content-Disposition");
-    let filename = "audio.mp3";
-
-    if (contentDisposition) {
-      const match = contentDisposition.match(/filename="(.+)"/);
-      if (match) filename = match[1];
-    }
-
-    downloadLink.href = downloadUrl;
-    downloadLink.download = filename;
-
-    loadingDiv.style.display = "none";
-    resultDiv.style.display = "block";
-  } catch (err) {
-    alert("Something went wrong");
-    loadingDiv.style.display = "none";
-  } finally {
-    convertBtn.disabled = false;
-  }
+    chrome.runtime.sendMessage({
+        type: "START_CONVERSION",
+        url: currentUrl
+    });
 });
+
+
