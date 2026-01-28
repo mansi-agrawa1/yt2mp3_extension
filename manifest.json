@@ -3,8 +3,21 @@
   "name": "YT to MP3",
   "description": "Convert YouTube videos to MP3",
   "version": "1.0",
+   "icons": {
+    "16": "images/icon16.png",
+    "32": "images/icon32.png",
+    "48": "images/icon48.jpeg",
+    "128": "images/icon128.jpeg"
+  },
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.jpeg",
+      "128": "images/icon128.jpeg"
+    },
+    "default_title": "YT to MP3 Converter"
   },
  "permissions": ["tabs", "activeTab", "downloads"],
  "background": {
