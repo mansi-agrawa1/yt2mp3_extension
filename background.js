@@ -11,7 +11,6 @@ async function convertVideo(videoUrl) {
 
         chrome.downloads.download({
             url: `http://localhost:8000/yt-to-mp3?url=${encodeURIComponent(videoUrl)}`,
-            filename: "youtube-audio.mp3"
         });
 
     } catch (err) {
