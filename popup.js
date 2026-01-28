@@ -1,6 +1,5 @@
 const convertBtn = document.getElementById("convertBtn");
 // const ytUrlInput = document.getElementById("ytUrl");
-const loadingDiv = document.getElementById("loading");
 const resultDiv = document.getElementById("result");
 const downloadLink = document.getElementById("download");
 const statusText = document.getElementById("status");
@@ -10,7 +9,10 @@ const statusText = document.getElementById("status");
 const API_BASE = "http://localhost:8000/yt-to-mp3";
 
 convertBtn.addEventListener("click", async () => {
-    statusText.textContent = "Fetching video URL...";
+    // statusText.textContent = "Fetching video URL...";
+
+    statusText.textContent = "Converting to MP3...";
+
 
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const currentUrl = tab.url;

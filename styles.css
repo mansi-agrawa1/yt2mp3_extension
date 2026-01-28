@@ -1,16 +1,62 @@
 body {
-      font-family: sans-serif;
+      font-family: fantasy, serif;
+      font-weight: bold;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: aliceblue;
       width: 280px;
-      padding: 12px;
+      padding: 1px;
+      background-image: url(images/aot-bg2.jpeg);
+      background-size: cover;
     }
+
+h1 {
+    color: #0e2f47;
+    margin-bottom: 20px;
+}
+    
 /* input,  */
 button {
     width: 100%;
+    font-family: fantasy, serif;
+    font-weight: bold;
     margin-top: 8px;
     padding: 6px;
+    border-radius: 10px;
+    background-color: #409ee1;
+    color: aliceblue;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-#loading, #result {
+
+button:hover {
+    background-color: #0e2f47;
+    cursor: pointer;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+#quote {
+    margin-bottom: 15px;
+    color: #be6767;
+    font-size: 14px;
+}
+#result {
     display: none;
     margin-top: 12px;
     text-align: center;
+    color: #be6767;
+}
+
+#status {
+    color: #be6767;
+    font-size: 14px;
+
 }
